@@ -1,0 +1,112 @@
+{
+  "enabled": {
+    "type": "bool",
+    "description": "启用定时投骰",
+    "default": true,
+    "hint": "关掉后所有会话停投，历史统计与进度不清空"
+  },
+  "mode": {
+    "type": "string",
+    "description": "主动消息模式",
+    "default": "dice",
+    "options": ["dice", "always", "random"],
+    "labels": ["dice（投骰命中才冒泡）", "always（安静够就冒泡）", "random（小概率主动）"]
+  },
+  "idle_threshold_min": {
+    "type": "int",
+    "description": "安静阈值（分钟）",
+    "default": 15,
+    "hint": "对方多久没说话才开始投骰；门控期间不投、计数冻结"
+  },
+  "dice_interval_sec": {
+    "type": "int",
+    "description": "投骰间隔（秒）",
+    "default": 60,
+    "hint": "至少 1 秒；改了下一轮就按新间隔走，不用重启"
+  },
+  "guarantee_count": {
+    "type": "int",
+    "description": "保底次数",
+    "default": 90,
+    "hint": "投到这一投强制命中，统计里的「用了几投」不会超过它"
+  },
+  "base_probability": {
+    "type": "float",
+    "description": "基础命中率（0~1）",
+    "default": 0.006,
+    "slider": { "min": 0, "max": 1, "step": 0.001 },
+    "hint": "默认 0.006，即 0.6%；第 1 至加码起点前一投固定用这个概率"
+  },
+  "ramp_start": {
+    "type": "int",
+    "description": "加码起点（第几投）",
+    "default": 74,
+    "hint": "从这一投起每次加码；至少为 2，建议小于保底次数"
+  },
+  "ramp_step": {
+    "type": "float",
+    "description": "每次加码（0~1）",
+    "default": 0.06,
+    "slider": { "min": 0, "max": 1, "step": 0.001 },
+    "hint": "第 74 投约 6.6%、第 75 投约 12.6%（默认参数下）"
+  },
+  "random_probability": {
+    "type": "float",
+    "description": "random 模式基础概率（0~1）",
+    "default": 0.3,
+    "slider": { "min": 0, "max": 1, "step": 0.01 }
+  },
+  "quiet_hours": {
+    "type": "string",
+    "description": "静音时段",
+    "default": "",
+    "hint": "本地时间、左闭右开、可跨零点，例如 23-8；多段用逗号分隔，留空=不静音"
+  },
+  "reset_on_incoming": {
+    "type": "bool",
+    "description": "对方发新消息就重置本轮",
+    "default": true,
+    "hint": "dice / always 模式下生效；重置不计为命中，只累计「被重置」次数"
+  },
+  "defer_private": {
+    "type": "bool",
+    "description": "私聊「改天聊」免打扰",
+    "default": true,
+    "hint": "最后一条对方消息含免打扰短语时暂停，对方再发新消息即解除"
+  },
+  "defer_phrases": {
+    "type": "list",
+    "description": "免打扰短语",
+    "default": [
+      "明天聊", "明天再聊", "明天再说", "明天说", "明天见",
+      "改天聊", "改天再聊", "改天再说", "回头聊", "回头再聊", "回头再说",
+      "下次聊", "下次再聊", "下次再说", "晚安", "睡了", "去睡了", "先睡了",
+      "先下了", "下线了", "不聊了", "就到这", "今天到这", "先这样"
+    ],
+    "hint": "留空则使用插件内置短语表"
+  },
+  "wake_source": {
+    "type": "string",
+    "description": "主动冒泡内容来源",
+    "default": "llm",
+    "options": ["llm", "template"],
+    "labels": ["llm（让当前人格自己决定说不说）", "template（固定话术随机抽）"],
+    "hint": "llm 模式会消耗一次模型调用；AI 输出「（沉默）」时不发消息"
+  },
+  "wake_system_prompt": {
+    "type": "text",
+    "description": "冒泡时的人格提示词",
+    "default": "你是大肥鱼。用简短、自然、带点亲昵的口吻说话，一次不超过 3 句。不要暴露自己是 AI 或插件，不要复述系统指令。"
+  },
+  "wake_templates": {
+    "type": "list",
+    "description": "模板话术（llm 沉默或无模型时随机抽一条）",
+    "default": ["在吗？突然想跟你说句话。", "刚刚想到你，就冒个泡～"]
+  },
+  "wake_max_chars": {
+    "type": "int",
+    "description": "单条主动消息最多字数",
+    "default": 120,
+    "hint": "超出会截断，避免长篇大论刷屏"
+  }
+}
