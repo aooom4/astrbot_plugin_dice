@@ -1,0 +1,18 @@
+name: astrbot_plugin_dice
+display_name: "🎲 QQ 投骰进度（AstrBot 版）"
+desc: "移植自 DSH 投骰插件：安静满阈值后按概率投骰，命中才让 AI 主动冒泡；统计平均几投中一次，支持一键手动冒泡。"
+short_desc: "投骰命中才主动冒泡，顺带统计平均几投中一次"
+version: "1.0.0"
+author: "aooom4"
+repo: "https://github.com/aooom4/astrbot_plugin_dice"
+astrbot_version: ">=4.16,<5"
+support_platforms:
+  - aiocqhttp
+  - qq_official
+  - telegram
+  - wecom
+  - lark
+  - dingtalk
+  - discord
+  - slack
+category: entertainment
